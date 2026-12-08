@@ -1,4 +1,4 @@
-// ================= NUVEM.JS - SETOR CONSTRUÇÃO 5G • PROCISA RJ (V5) =================
+// ================= NUVEM.JS - SETOR CONSTRUÇÃO 5G • PROCISA RJ (V7 - MODO LEVE 4G) =================
 const SUPABASE_URL = "https://ceehwsoitppskjipcqqs.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_4IThgbQyoR36PE6le5P9rQ_DYckrEXS";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -14,7 +14,6 @@ const PROJETO_SOLIC_MATERIAL    = "__SOLIC_MATERIAL__";
 const EMAIL_MASTER_UNICO        = "diogo.savio@procisa.com.br";
 let cargaInicialGestorConcluida = false;
 
-// ================= CATÁLOGO DE PARCEIROS E FISCAIS =================
 const CATALOGO_PARCEIROS_PADRAO = [
     { nome: "PROCISA", responsavel: "DIOGO SAVIO CANONGIA FURTADO", classe: "OBRA, LANÇAMENTO E FUSÃO", tipo: "PROPRIA" },
     { nome: "ALTA FUSÃO", responsavel: "SILMAR LEITE", classe: "LANÇAMENTO E FUSÃO", tipo: "PARCEIRO" },
@@ -34,7 +33,6 @@ const CATALOGO_FISCAIS_PADRAO = [
     { nome: "FABIO MANUEL DA SILVA", nomeCompleto: "FABIO MANUEL DA SILVA", regiao: "BAIXADA", matricula: "150299", email: "f.silva11@procisa.com.br" }
 ];
 
-// ================= 24 CABEÇAS DE EQUIPE OFICIAIS (12 LANÇAMENTO + 12 FUSÃO) =================
 const BASE_CABECAS_EQUIPE_5G = [
     { id: 1001, numeroEquipe: "L-01", matricula: "150472", nome: "NICKSON WILLIAM VIANNA DOS SANTOS", rg: "23.143.385-5", cpf: "142.281.637-00", empresa: "PROCISA", funcao: "LIDER DE EQUIPE", setor: "Lançamento", fiscal: "FABIO BARBOSA", areaAtuacao: "ZONA NORTE/BAIXADA", veiculo: "", celular: "", status: "Ativo", pin: "1234", ehCabeca: true },
     { id: 1002, numeroEquipe: "L-02", matricula: "150074", nome: "HONOFRE ALUISIO CEZARIO", rg: "11.833.674-2", cpf: "078.003.067-20", empresa: "PROCISA", funcao: "LIDER DE EQUIPE", setor: "Lançamento", fiscal: "ADEMIR MUNIZ", areaAtuacao: "ZONA SUL/NITERÓI", veiculo: "", celular: "", status: "Ativo", pin: "1234", ehCabeca: true },
@@ -62,7 +60,6 @@ const BASE_CABECAS_EQUIPE_5G = [
     { id: 2012, numeroEquipe: "F-12", matricula: "", nome: "EDGAR ROBERTO LOPES", rg: "29.710.08-4", cpf: "165.426.467-95", empresa: "MASTER SERVIÇOS DE TELECOMUNICAÇÕES LTDA -ME", funcao: "TEC FIBRA OPTICA", setor: "Fusão", fiscal: "DIEGO ALVES", areaAtuacao: "ZONA OESTE", veiculo: "", celular: "", status: "Ativo", pin: "1234", ehCabeca: true }
 ];
 
-// ================= TABELAS DE MÃO DE OBRA 5G (LPU OFICIAL) =================
 const CATALOGO_MAO_DE_OBRA_5G = {
     "Lançamento": [
         { codigo: "1.11", itemV: "186", desc: "ADEQUAÇÃO DE POSTES (EQUIPAMENTOS / FERRAGENS)", un: "UNIT", precoCliente: 57.62, precoParceiro: 34.57 },
@@ -98,7 +95,6 @@ const CATALOGO_MAO_DE_OBRA_5G = {
     "Fiscal": []
 };
 
-// ================= MATERIAIS COM CÓDIGOS OFICIAIS =================
 const CATALOGO_MATERIAIS_CLIENTE_SAP = [
     { codSap: "22067771", desc: "CABO FO CFOA SM DD S 72FO RC", un: "MT", classes: ["Lançamento"] },
     { codSap: "22068144", desc: "CAIXA EMENDA FOSC100 B8 72F 8 SAIDAS CJ", un: "UNIT", classes: ["Fusão"] },
@@ -106,7 +102,6 @@ const CATALOGO_MATERIAIS_CLIENTE_SAP = [
 ];
 
 const CATALOGO_MATERIAIS_PROCISA_AX = [
-    // Lançamento (Miscelâneas e Ferragens)
     { item: "1.1.2", desc: "BAP 3-ABRAÇADEIRA AJUSTÁVEL PARA POSTE- Ø MENOR 270MM - Ø MAIOR 310MM", codAx: "00009027", un: "UNIT", valor: 10.23, classes: ["Lançamento"] },
     { item: "1.1.5", desc: "SUPORTE P/ ISOLADOR_RE VERT.", codAx: "00009202", un: "UNIT", valor: 11.14, classes: ["Lançamento"] },
     { item: "1.1.6", desc: "ISOLADOR PORCELANA 72 X 72", codAx: "00009210", un: "UNIT", valor: 4.59, classes: ["Lançamento"] },
@@ -119,7 +114,6 @@ const CATALOGO_MATERIAIS_PROCISA_AX = [
     { item: "2.3.2", desc: "SUPORTE TAP BRACKET 1/4 - 3/16", codAx: "00009043", un: "UNIT", valor: 4.16, classes: ["Lançamento"] },
     { item: "2.1.7", desc: "PLACA SINAL. FIBRA OTICA CLARO", codAx: "00009031", un: "UNIT", valor: 2.08, classes: ["Lançamento"] },
     { item: "2.1.2", desc: "PRENSA FIO P/FIO ESPINAR 3/16", codAx: "00009034", un: "UNIT", valor: 2.04, classes: ["Lançamento"] },
-    // Fusão (Miscelâneas - Exceto Caixa de Emenda e DGO)
     { item: "F-01", desc: "FITA ISOLANTE 19MM", codAx: "1036", un: "UNIT", valor: 0, classes: ["Fusão"] },
     { item: "F-02", desc: "ÁLCOOL ISOPROPÍLICO | ISOPROPANOL 99,8% 500ML", codAx: "17", un: "UNIT", valor: 0, classes: ["Fusão"] },
     { item: "F-03", desc: "ESTOPA PACOTE, COM 200 GR DE 1ª BRANCA", codAx: "73", un: "UNIT", valor: 0, classes: ["Fusão"] },
@@ -132,13 +126,11 @@ const CATALOGO_MATERIAIS_PROCISA_AX = [
     { item: "F-10", desc: "ISOPARAFINA 500ML", codAx: "85", un: "UNIT", valor: 0, classes: ["Fusão"] }
 ];
 
-// Catálogo estruturado para Solicitação de Material (com Nº ITEM e Nome Limpo)
 const CATALOGO_SOLIC_MATERIAL_5G = [
     ...CATALOGO_MATERIAIS_CLIENTE_SAP.map(m => ({ codigo: m.codSap, nome: m.desc, un: m.un, classe: m.classes[0] })),
     ...CATALOGO_MATERIAIS_PROCISA_AX.map(m => ({ codigo: m.codAx, nome: m.desc, un: m.un, classe: m.classes[0] }))
 ];
 
-// ================= PERFIS DE ACESSO (MASTER + INTERNOS [PRO/PLENO/ULTRA] + FISCAIS) =================
 const USUARIOS_PADRAO_5G = [
     { id: 1, nome: "Diogo Sávio Canongia Furtado", email: "diogo.savio@procisa.com.br", senha: "Procisa5G@", cargo: "MASTER", nivel: "Master", acessoPoder: "Master", status: "Ativo" },
     { id: 2, nome: "Alexandre Navega De Lima", email: "anlima@procisa.com.br", senha: "150026", cargo: "FISCAL DE OPERACOES INTERNO", nivel: "Interno", acessoPoder: "Pleno", status: "Ativo" },
@@ -184,7 +176,7 @@ let OPCOES_IMPREVISTO_PADRAO = ["VEÍCULO COM DEFEITO", "AGUARDANDO MATERIAL", "
 let equipesSistema = lerJsonSeguroLocal('gpd5g_equipes_cadastradas', JSON.parse(JSON.stringify(BASE_CABECAS_EQUIPE_5G)));
 let telemetriaEquipes = lerJsonSeguroLocal('gpd5g_telemetria_equipes', {});
 let usuariosSistema = lerJsonSeguroLocal('gpd5g_usuarios_cadastrados', JSON.parse(JSON.stringify(USUARIOS_PADRAO_5G)));
-let dadosAtendimento = { idEmAndamento: null, hEntrada: null, gpsEntrada: null, empresaSelecionada: "PROCISA", idSite: "", anel: "", fiscalResponsavel: "DIEGO ALVES", equipeFiscalizada: "", ehFiscal: false, emAlmoco: false, almocoInicio: null, almocoFim: null };
+let dadosAtendimento = { idEmAndamento: null, hEntrada: null, gpsEntrada: null, empresaSelecionada: "PROCISA", idSite: "", anel: "", fiscalResponsavel: "DIEGO ALVES", equipeFiscalizada: "", ehFiscal: false, emAlmoco: false, almocoInicio: null, almocoFim: null, almocoInicioTs: null };
 let registrosSalvos = [];
 let usuarioLogado = sessionStorage.getItem('gpd5g_user_logado') || null;
 let usuarioObjetoLogado = null;
@@ -195,7 +187,12 @@ let listaImprevistosAtuais = [];
 let listaSolicitacoesCombustivelAtuais = [];
 let listaSolicitacoesMaterialAtuais = [];
 
-// ================= REGRAS DE PERMISSÃO (MASTER / PRO / PLENO / ULTRA) =================
+function obterDescricaoServico5G(codigo) {
+    const todos = Object.values(CATALOGO_MAO_DE_OBRA_5G).flat();
+    const item = todos.find(i => i.codigo === codigo);
+    return item ? item.desc : codigo;
+}
+
 function usuarioEhMaster() { return String(usuarioLogado || "").toLowerCase().trim() === EMAIL_MASTER_UNICO; }
 function usuarioEhUltra() { return !usuarioEhMaster() && String(usuarioObjetoLogado?.acessoPoder || "") === "Ultra"; }
 
@@ -206,7 +203,6 @@ function usuarioBloqueadoFinanceiro() {
     const cargo = String(usuarioObjetoLogado?.cargo || "").toUpperCase();
     return !(cargo.includes("CP DOCUMENTACAO") || cargo.includes("CP CONSTRUCAO"));
 }
-
 function usuarioPodeBaixarMedicao() {
     if (usuarioEhMaster()) return true;
     const poder = String(usuarioObjetoLogado?.acessoPoder || "");
@@ -214,20 +210,17 @@ function usuarioPodeBaixarMedicao() {
     const em = String(usuarioLogado || "").toLowerCase();
     return em === "aqueiros@procisa.com.br" || em === "ps.cruz@procisa.com.br";
 }
-
 function usuarioPodeTratarSolicitacoes() {
     if (usuarioEhMaster()) return true;
     if (usuarioEhUltra()) return false;
     const em = String(usuarioLogado || "").toLowerCase();
     return em === "l.medeiros1@procisa.com.br" || em === "b.nascimento@procisa.com.br";
 }
-
 function usuarioPodeTratarFinanceiro() {
     if (usuarioEhMaster()) return true;
     if (usuarioEhUltra()) return false;
     return usuarioPodeBaixarMedicao();
 }
-
 function usuarioPodeValidarFiscal(nomeFiscalAtividade) {
     if (usuarioEhMaster()) return true;
     if (usuarioEhUltra()) return false;
@@ -238,12 +231,8 @@ function usuarioPodeValidarFiscal(nomeFiscalAtividade) {
     return fAtiv === fLog || fAtiv === fLogComp || fLogComp.includes(fAtiv) || fAtiv.includes(fLog);
 }
 
-function exibirAvisoSomenteMaster(acao = "realizar esta ação") {
-    alert(`🔒 ACESSO RESTRITO!\n\nSomente a conta Master (${EMAIL_MASTER_UNICO}) tem permissão para ${acao}.`);
-}
-function exibirAvisoSomenteConsultaUltra() {
-    alert("🔒 PERFIL ULTRA (SOMENTE CONSULTA)!\n\nSeu perfil permite visualizar todas as telas, mas não permite editar, tratar ou excluir informações.");
-}
+function exibirAvisoSomenteMaster(acao = "realizar esta ação") { alert(`🔒 ACESSO RESTRITO!\n\nSomente a conta Master (${EMAIL_MASTER_UNICO}) tem permissão para ${acao}.`); }
+function exibirAvisoSomenteConsultaUltra() { alert("🔒 PERFIL ULTRA (SOMENTE CONSULTA)!\n\nSeu perfil não permite editar, tratar ou excluir informações."); }
 
 function calcularAgingDias(dataISO) {
     if (!dataISO || !/^\d{4}-\d{2}-\d{2}/.test(dataISO)) return 0;
@@ -268,9 +257,9 @@ function atualizarIndicadorVisualRealtime(estado) {
         lblSync.className = estado === 'ONLINE'
             ? "text-[10px] bg-emerald-950 text-emerald-300 px-2.5 py-1.5 rounded-lg border border-emerald-600 font-mono flex items-center gap-1.5 shadow-sm"
             : "text-[10px] bg-amber-950 text-amber-300 px-2.5 py-1.5 rounded-lg border border-amber-600 font-mono flex items-center gap-1.5";
-        lblSync.innerHTML = `<span class="w-2 h-2 rounded-full ${estado === 'ONLINE' ? 'bg-emerald-400 animate-ping' : 'bg-amber-400 animate-pulse'} inline-block"></span> <b>AO VIVO (5G Real-Time):</b> <span id="txt-hora-sync" class="text-white">${hora}</span>`;
+        lblSync.innerHTML = `<span class="w-2 h-2 rounded-full ${estado === 'ONLINE' ? 'bg-emerald-400 animate-ping' : 'bg-amber-400 animate-pulse'} inline-block"></span> <b>ONLINE (4G/Real-Time):</b> <span id="txt-hora-sync" class="text-white">${hora}</span>`;
     }
-    if (badge) badge.innerText = estado === 'ONLINE' ? "🟢 Ao Vivo 5G" : "⚡ 4G/5G Leve";
+    if (badge) badge.innerText = estado === 'ONLINE' ? "🟢 Modo Leve 4G" : "⚡ 4G Leve";
 }
 
 function iniciarEscutaRealtimeSupabase() {
@@ -285,7 +274,7 @@ function iniciarEscutaRealtimeSupabase() {
                 if (timerDebounceRealtime) clearTimeout(timerDebounceRealtime);
                 timerDebounceRealtime = setTimeout(() => {
                     if (!document.getElementById('view-gestor')?.classList.contains('hidden') && usuarioLogado && typeof atualizarDashboardGestor === "function") atualizarDashboardGestor();
-                }, 350);
+                }, 400);
             })
             .subscribe((s) => atualizarIndicadorVisualRealtime(s === 'SUBSCRIBED' ? 'ONLINE' : 'RECONECTANDO'));
     } catch (e) {}
@@ -340,6 +329,8 @@ function obterDataLocalISO(d = new Date()) { return new Date(d.getTime() - (d.ge
 function obterClasseCorDesfecho(d) {
     const u = (d || '').toUpperCase().trim();
     if (u === 'EM ANDAMENTO') return 'bg-blue-600 text-white animate-pulse';
+    if (u === 'EM ALMOÇO') return 'bg-fuchsia-600 text-white';
+    if (u === 'EQUIPE DISPONÍVEL') return 'bg-emerald-100 text-emerald-900 border border-emerald-300';
     if (u === 'PROGRAMADA') return 'bg-cyan-100 text-cyan-900 border border-cyan-300';
     if (u === 'CONCLUIDA' || u === 'CONCLUÍDA' || u === 'TRATADA' || u === 'IMPREVISTO RESOLVIDO') return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
     if (u === 'PENDENTE' || u === 'IMPREVISTO' || u === 'AGUARDANDO TRATATIVA') return 'bg-amber-100 text-amber-800 border border-amber-300';
@@ -395,7 +386,6 @@ async function sincronizarUsuariosNaNuvem() {
         gps_entrada: "", gps_saida: "", desfecho: "CONFIG", motivo_desfecho: "", malogros: [], observacoes: JSON.stringify(usuariosSistema)
     }], { onConflict: 'id' });
 }
-
 async function sincronizarEquipesNaNuvem() {
     equipesSistema.sort((a, b) => (a.nome || "").localeCompare(b.nome || ""));
     localStorage.setItem('gpd5g_equipes_cadastradas', JSON.stringify(equipesSistema));
@@ -405,12 +395,8 @@ async function sincronizarEquipesNaNuvem() {
         gps_entrada: "", gps_saida: "", desfecho: "CONFIG", motivo_desfecho: "", malogros: [], observacoes: JSON.stringify(equipesSistema)
     }], { onConflict: 'id' });
 }
-
 async function sincronizarTelemetriaNaNuvem(nomeEquipe = null, dadosEquipe = null) {
-    if (nomeEquipe && dadosEquipe) {
-        dadosEquipe.timestampUltimoSinal = Date.now();
-        telemetriaEquipes[nomeEquipe] = dadosEquipe;
-    }
+    if (nomeEquipe && dadosEquipe) { dadosEquipe.timestampUltimoSinal = Date.now(); telemetriaEquipes[nomeEquipe] = dadosEquipe; }
     localStorage.setItem('gpd5g_telemetria_equipes', JSON.stringify(telemetriaEquipes));
     await supabaseClient.from('registros_producao').upsert([{
         id: ID_NUVEM_RASTREIO, data_registro: "2000-01-01", equipe: "__CONFIG_SISTEMA__", membros: "__CONFIG_SISTEMA__",
@@ -426,7 +412,6 @@ async function processarPacoteDadosNuvem(data, permitirUploadInicialConfig = fal
         try {
             const arr = JSON.parse(rowUs.observacoes);
             if (Array.isArray(arr) && arr.length > 0) {
-                // Garante que todos os 11 usuários padrão existam
                 const mapU = new Map(arr.map(u => [u.email.toLowerCase(), u]));
                 USUARIOS_PADRAO_5G.forEach(u => { if (!mapU.has(u.email.toLowerCase())) arr.push({ ...u }); });
                 usuariosSistema = arr;
@@ -455,14 +440,21 @@ async function processarPacoteDadosNuvem(data, permitirUploadInicialConfig = fal
     }
 }
 
+// CARGA ULTRA-LEVE 4G PARA CELULAR (Apenas configurações + últimos 60 registros do dia, sem fotos)
 async function carregarRegistrosModoCampoLeve() {
-    const { data } = await supabaseClient.from('registros_producao').select('*').order('id', { ascending: false }).limit(400);
-    if (data) await processarPacoteDadosNuvem(data, true, false);
+    const hoje = obterDataLocalISO();
+    const [{ data: configs }, { data: recentes }] = await Promise.all([
+        supabaseClient.from('registros_producao').select('id, equipe, projeto, observacoes').in('id', [ID_NUVEM_USUARIOS, ID_NUVEM_EQUIPES, ID_NUVEM_RASTREIO]),
+        supabaseClient.from('registros_producao').select('id, data_registro, equipe, projeto, imovel, h_entrada, h_saida, gps_entrada, desfecho, motivo_desfecho, responsavel, contato, email').gte('data_registro', hoje).order('id', { ascending: false }).limit(60)
+    ]);
+    await processarPacoteDadosNuvem([...(configs || []), ...(recentes || [])], false, false);
 }
+
 async function carregarRegistrosDaNuvem() {
-    const { data } = await supabaseClient.from('registros_producao').select('*').order('id', { ascending: false }).limit(2000);
+    const { data } = await supabaseClient.from('registros_producao').select('*').order('id', { ascending: false }).limit(1500);
     if (data) { await processarPacoteDadosNuvem(data, true, true); cargaInicialGestorConcluida = true; }
 }
+
 async function recarregarDadosGestor() {
     await carregarRegistrosDaNuvem();
     popularSelectEquipes();
@@ -515,7 +507,6 @@ function verificarPermissoesSessao() {
     const u = usuariosSistema.find(x => x.email.toLowerCase() === usuarioLogado.toLowerCase());
     usuarioObjetoLogado = u || { nome: usuarioLogado, email: usuarioLogado, cargo: "INTERNO", nivel: "Interno", acessoPoder: "Pleno" };
     nivelUsuarioLogado = usuarioEhMaster() ? "Master" : `${usuarioObjetoLogado.acessoPoder || usuarioObjetoLogado.nivel}`;
-    // Controla visibilidade do botão Baixar Medição no topo
     const btnMed = document.querySelector('button[onclick="exportarExcelFinanceiro()"]');
     if (btnMed) btnMed.classList.toggle('hidden', !usuarioPodeBaixarMedicao());
 }
@@ -543,8 +534,7 @@ async function tentarAcessarGestor() {
 
 function fazerLogoutGestor() {
     sessionStorage.removeItem('gpd5g_user_logado');
-    usuarioLogado = null;
-    usuarioObjetoLogado = null;
+    usuarioLogado = null; usuarioObjetoLogado = null;
     document.getElementById('badge-usuario-logado')?.classList.add('hidden');
     document.getElementById('btn-sair-gestor')?.classList.add('hidden');
     alternarVisao('campo');
@@ -573,14 +563,20 @@ window.onload = async function() {
     popularSelectProjetosGlobal();
     popularSelectEquipes();
     iniciarEscutaRealtimeSupabase();
-    await carregarRegistrosDaNuvem();
-    verificarPermissoesSessao();
-    popularSelectEquipes();
+
     if (usuarioLogado && !ehDispositivoMovel()) {
+        await carregarRegistrosDaNuvem();
+        verificarPermissoesSessao();
+        popularSelectEquipes();
         document.getElementById('badge-usuario-logado')?.classList.remove('hidden');
         document.getElementById('btn-sair-gestor')?.classList.remove('hidden');
         document.getElementById('txt-email-ativo').innerText = usuarioLogado;
         document.getElementById('txt-nivel-ativo').innerText = nivelUsuarioLogado;
         alternarVisao('gestor');
-    } else alternarVisao('campo');
+    } else {
+        // Celular / Modo Campo usa carga leve 4G (super rápida)
+        await carregarRegistrosModoCampoLeve();
+        popularSelectEquipes();
+        alternarVisao('campo');
+    }
 };
